@@ -1,0 +1,140 @@
+@font-face {
+  font-family: 'Terminal Grotesque';
+  src: url('/fonts/terminal-grotesque.ttf') format('truetype'),
+       url('./assets/fonts/terminal-grotesque.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Terminal Grotesk';
+  src: url('/fonts/terminal-grotesque.ttf') format('truetype'),
+       url('./assets/fonts/terminal-grotesque.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Akira Expanded';
+  src: url('/fonts/akira.otf') format('opentype'),
+       url('/fonts/akira.ttf') format('truetype'),
+       url('/fonts/Akira-Expanded.otf') format('opentype'),
+       url('/fonts/AkiraExpanded.otf') format('opentype'),
+       url('/fonts/akira-expanded.otf') format('opentype'),
+       url('/fonts/akira-expanded.ttf') format('truetype'),
+       url('./assets/fonts/akira.otf') format('opentype'),
+       url('./assets/fonts/akira.ttf') format('truetype'),
+       url('./assets/fonts/Akira-Expanded.otf') format('opentype'),
+       url('./assets/fonts/AkiraExpanded.otf') format('opentype'),
+       url('./assets/fonts/akira-expanded.otf') format('opentype'),
+       url('./assets/fonts/akira-expanded.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/fonts/CabinetGrotesk-Bold.otf') format('opentype'),
+       url('./assets/fonts/CabinetGrotesk-Bold.otf') format('opentype'),
+       url('/fonts/CabinetGrotesk-Extrabold.otf') format('opentype'),
+       url('/fonts/CabinetGrotesk-Black.otf') format('opentype'),
+       url('/fonts/CabinetGrotesk-Regular.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CabinetGrotesk';
+  src: url('/fonts/CabinetGrotesk-Bold.otf') format('opentype'),
+       url('./assets/fonts/CabinetGrotesk-Bold.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Colors */
+  --color-yellow: #FBBC05;
+  --color-yellow-dark: #E8AB00;
+  --color-yellow-light: #FDD663;
+  --color-black: #0A0A0A;
+  --color-white: #FEFEFE;
+  --color-cream: #FFF8E7;
+  --color-gray: #6B6B6B;
+  --color-gray-light: #F0F0F0;
+  --color-dark: #141414;
+  --color-purple: #8B5CF6;
+
+  /* Typography */
+  --font-headline: 'Host Grotesk', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-terminal: 'Terminal Grotesque', 'Terminal Grotesk', monospace;
+  --font-akira: 'Akira Expanded', 'Akira', 'Syne', sans-serif;
+  --font-cabinet: 'Cabinet Grotesk', 'CabinetGrotesk', 'Space Grotesk', sans-serif;
+  --font-lato: 'Lato', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+
+  /* Spacing */
+  --nav-height: 72px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s var(--ease-out);
+  --transition-slow: 0.5s var(--ease-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-black);
+  color: var(--color-yellow);
+}
