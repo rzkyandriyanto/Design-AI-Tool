@@ -65,30 +65,54 @@ const galleryRef = ref(null)
 const rotation = ref(0)
 const isHovered = ref(false)
 const isDragging = ref(false)
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1200)
+
 let startX = 0
 let lastX = 0
 let velocity = 0
 let rafId = null
 
+const onResize = () => {
+  windowWidth.value = window.innerWidth
+}
+
 const count = computed(() => props.items.length || 1)
 const angleStep = computed(() => 360 / count.value)
 
-// Compute cylinder radius based on card width and number of cards
+// Responsive card sizing for mobile, tablet, and desktop
+const effectiveCardWidth = computed(() => {
+  if (windowWidth.value <= 480) return Math.min(props.cardWidth * 0.48, 195)
+  if (windowWidth.value <= 768) return Math.min(props.cardWidth * 0.62, 260)
+  if (windowWidth.value <= 1024) return Math.min(props.cardWidth * 0.78, 330)
+  return props.cardWidth
+})
+
+const effectiveCardHeight = computed(() => {
+  if (windowWidth.value <= 480) return Math.min(props.cardHeight * 0.48, 260)
+  if (windowWidth.value <= 768) return Math.min(props.cardHeight * 0.62, 350)
+  if (windowWidth.value <= 1024) return Math.min(props.cardHeight * 0.78, 440)
+  return props.cardHeight
+})
+
+// Compute cylinder radius dynamically based on responsive card width
 const radius = computed(() => {
-  const w = props.cardWidth
+  const w = effectiveCardWidth.value
   const n = count.value
-  return Math.max(880, Math.round((w + 36) / (2 * Math.tan(Math.PI / n))))
+  const minRadius = windowWidth.value <= 480 ? 360 : windowWidth.value <= 768 ? 520 : 880
+  return Math.max(minRadius, Math.round((w + 24) / (2 * Math.tan(Math.PI / n))))
 })
 
 const bendAngle = computed(() => props.bend || 0)
 
 const getItemStyle = (i) => {
   const angle = i * angleStep.value
+  const w = effectiveCardWidth.value
+  const h = effectiveCardHeight.value
   return {
-    width: `${props.cardWidth}px`,
-    height: `${props.cardHeight}px`,
-    marginTop: `-${props.cardHeight / 2}px`,
-    marginLeft: `-${props.cardWidth / 2}px`,
+    width: `${w}px`,
+    height: `${h}px`,
+    marginTop: `-${h / 2}px`,
+    marginLeft: `-${w / 2}px`,
     transform: `rotateY(${angle}deg) translateZ(${radius.value}px)`
   }
 }
@@ -166,11 +190,13 @@ const onItemClick = (i) => {
 }
 
 onMounted(() => {
+  window.addEventListener('resize', onResize, { passive: true })
   rafId = requestAnimationFrame(updateLoop)
 })
 
 onUnmounted(() => {
   if (rafId) cancelAnimationFrame(rafId)
+  window.removeEventListener('resize', onResize)
   window.removeEventListener('mousemove', onPointerMove)
   window.removeEventListener('mouseup', onPointerUp)
   window.removeEventListener('touchmove', onTouchMove)
@@ -254,13 +280,25 @@ onUnmounted(() => {
 
 @media (max-width: 1024px) {
   .circular-gallery-wrapper {
-    height: 540px;
+    height: 520px;
+  }
+  .circular-gallery-scene {
+    perspective: 1400px;
   }
 }
 
 @media (max-width: 640px) {
   .circular-gallery-wrapper {
-    height: 440px;
+    height: 380px;
+  }
+  .circular-gallery-scene {
+    perspective: 900px;
+  }
+  .circular-card-inner {
+    border-radius: 14px;
+    box-shadow:
+      0 16px 36px rgba(0, 0, 0, 0.6),
+      0 4px 12px rgba(0, 0, 0, 0.35);
   }
 }
 </style>

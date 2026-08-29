@@ -98,7 +98,7 @@
 
     <!-- Content -->
     <div class="hero__content" ref="contentRef">
-      <p class="hero__label">AI-POWERED DESIGN ANALYSIS TOOL</p>
+      <p class="hero__label">AI-POWERED DESIGN ANALYSIS TOOL FOR</p>
       
       <h1 class="hero__headline">
         <span class="hero__line">Study Any</span>
@@ -379,7 +379,9 @@ onMounted(() => {
 
 /* Marquee - Sits ON TOP of bleeding photo cards */
 .hero__marquee {
-  width: 100vw;
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
   overflow: hidden;
   background: var(--color-white);
   border-top: 1.5px solid rgba(0,0,0,0.06);
@@ -393,15 +395,21 @@ onMounted(() => {
 
 .marquee-track {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   width: max-content;
+  will-change: transform;
   animation: marquee 25s linear infinite;
 }
 
 .marquee-content {
-  display: flex;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .marquee-item {
@@ -412,6 +420,7 @@ onMounted(() => {
   letter-spacing: 0.06em;
   padding: 0 22px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .marquee-dot {
@@ -421,6 +430,7 @@ onMounted(() => {
   line-height: 1;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 @keyframes marquee {
@@ -438,7 +448,130 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
+  .hero {
+    overflow: hidden;
+  }
+
   .hero__floating-cards {
+    display: block;
+  }
+
+  /* ================= AREA ATAS (DI BAWAH NAVBAR) ================= */
+  
+  /* 1. Kiri Atas - GEDE (Hero Card) */
+  .floating-card--1 {
+    display: block;
+    width: 120px;
+    height: 96px;
+    top: 76px;
+    left: -12px;
+    z-index: 3;
+    transform: rotate(-8deg);
+    animation: card-float-1 5s ease-in-out infinite;
+  }
+
+  /* 2. Tengah-Kiri Atas - KECIL (Accent Stamp) */
+  .floating-card--2 {
+    display: block;
+    width: 48px;
+    height: 48px;
+    top: 112px;
+    left: 23%;
+    z-index: 1;
+    transform: rotate(6deg);
+    animation: card-float-2 5.8s ease-in-out infinite 0.4s;
+  }
+
+  /* 7. Tengah-Kanan Atas - KECIL BANGET (Tiny Accent) */
+  .floating-card--7 {
+    display: block;
+    width: 44px;
+    height: 44px;
+    top: 80px;
+    right: 25%;
+    z-index: 1;
+    transform: rotate(-5deg);
+    animation: card-float-1 5.2s ease-in-out infinite 0.7s;
+  }
+
+  /* 8. Kanan Atas - SEDANG-GEDE (Portrait Poster) */
+  .floating-card--8 {
+    display: block;
+    width: 96px;
+    height: 118px;
+    top: 78px;
+    right: -10px;
+    z-index: 3;
+    transform: rotate(8deg);
+    animation: card-float-2 5.5s ease-in-out infinite 0.3s;
+  }
+
+  /* ================= AREA BAWAH (DI ATAS MARQUEE) ================= */
+
+  /* 4. Kiri Bawah Atas - SEDANG (Portrait) */
+  .floating-card--4 {
+    display: block;
+    width: 62px;
+    height: 82px;
+    bottom: 136px;
+    left: 15%;
+    z-index: 1;
+    transform: rotate(5deg);
+    animation: card-float-2 5.6s ease-in-out infinite 0.6s;
+  }
+
+  /* 5. Kiri Bawah Luar - GEDE BANGET (Statement Card) */
+  .floating-card--5 {
+    display: block;
+    width: 130px;
+    height: 94px;
+    bottom: 68px;
+    left: -14px;
+    z-index: 4;
+    transform: rotate(-7deg);
+    animation: card-float-1 6s ease-in-out infinite 1s;
+  }
+
+  /* 6. Tengah Bawah - KECIL (Accent) */
+  .floating-card--6 {
+    display: block;
+    width: 46px;
+    height: 56px;
+    bottom: 74px;
+    left: 36%;
+    z-index: 2;
+    transform: rotate(-4deg);
+    animation: card-float-2 5.2s ease-in-out infinite 0.5s;
+  }
+
+  /* 11. Tengah-Kanan Bawah - KECIL (Square Stamp) */
+  .floating-card--11 {
+    display: block;
+    width: 50px;
+    height: 50px;
+    bottom: 138px;
+    right: 18%;
+    z-index: 1;
+    transform: rotate(7deg);
+    animation: card-float-1 5.4s ease-in-out infinite 0.7s;
+  }
+
+  /* 12. Kanan Bawah Luar - GEDE (Feature Card) */
+  .floating-card--12 {
+    display: block;
+    width: 125px;
+    height: 90px;
+    bottom: 68px;
+    right: -12px;
+    z-index: 4;
+    transform: rotate(7deg);
+    animation: card-float-2 5.8s ease-in-out infinite 1.2s;
+  }
+
+  /* Sembunyikan kartu lainnya agar tidak crowded di mobile */
+  .floating-card--3,
+  .floating-card--9,
+  .floating-card--10 {
     display: none;
   }
 }
