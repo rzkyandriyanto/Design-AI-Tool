@@ -70,14 +70,15 @@
   --color-purple: #8B5CF6;
 
   /* Typography */
-  --font-headline: 'Host Grotesk', sans-serif;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
+  --font-headline: 'Host Grotesk', 'Satoshi', 'Montserrat', sans-serif;
+  --font-display: 'Montserrat', 'Satoshi', 'Lato', sans-serif;
+  --font-body: 'Space Grotesk', 'Satoshi', sans-serif;
   --font-terminal: 'Terminal Grotesque', 'Terminal Grotesk', monospace;
-  --font-akira: 'Akira Expanded', 'Akira', 'Syne', sans-serif;
+  --font-akira: 'Akira Expanded', 'Akira', 'Montserrat', sans-serif;
   --font-cabinet: 'Cabinet Grotesk', 'CabinetGrotesk', 'Space Grotesk', sans-serif;
   --font-lato: 'Lato', sans-serif;
-  --font-montserrat: 'Montserrat', sans-serif;
+  --font-montserrat: 'Montserrat', 'Satoshi', sans-serif;
+  --font-satoshi: 'Satoshi', 'Montserrat', sans-serif;
 
   /* Spacing */
   --nav-height: 72px;
@@ -98,8 +99,17 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge, and Opera */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
 }
 
 body {
@@ -109,6 +119,8 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
 }
 
 a {
@@ -137,4 +149,17 @@ ol {
 ::selection {
   background: var(--color-black);
   color: var(--color-yellow);
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }

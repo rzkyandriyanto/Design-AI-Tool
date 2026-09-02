@@ -1,25 +1,22 @@
 <template>
   <nav class="navbar" :class="{ scrolled: isScrolled, hidden: isHidden, 'is-menu-open': mobileOpen }">
     <div class="navbar__inner">
-      <a href="#" class="navbar__logo" id="nav-logo" @click="mobileOpen = false">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-          <rect width="22" height="22" rx="6" fill="currentColor"/>
-          <path d="M5.5 11C5.5 8 8 5.5 11 5.5C14 5.5 16.5 8 16.5 11C16.5 14 14 16.5 11 16.5" stroke="var(--nav-accent, var(--color-yellow))" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="11" cy="11" r="2.2" fill="var(--nav-accent, var(--color-yellow))"/>
-        </svg>
-        <span>DesignLens</span>
+      <a href="#" class="navbar__logo" id="nav-logo" aria-label="Logo Monsta" @click="mobileOpen = false">
+        <img src="/LogoMonsta.png" alt="Logo Monsta" class="navbar__logo-img" />
       </a>
 
       <ul class="navbar__links">
         <li v-for="link in navLinks" :key="link.label">
           <a :href="link.href" class="navbar__link" :id="`nav-${link.label.toLowerCase().replace(/[\s\/]/g, '-')}`">
-            {{ link.label }}
+            <FlipText :text="link.label" />
           </a>
         </li>
       </ul>
 
       <div class="navbar__actions">
-        <a href="#" class="navbar__login" id="nav-login">Login</a>
+        <a href="#" class="navbar__login" id="nav-login">
+          <FlipText text="Login" />
+        </a>
         <InteractiveHoverButton
           href="#"
           id="nav-signup"
@@ -116,6 +113,7 @@
 <script setup>
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import InteractiveHoverButton from './InteractiveHoverButton.vue'
+import FlipText from './FlipText.vue'
 
 const isScrolled = ref(false)
 const isHidden = ref(false)
@@ -293,13 +291,21 @@ onUnmounted(() => {
 .navbar__logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-black);
-  letter-spacing: -0.03em;
   flex-shrink: 0;
+  text-decoration: none;
+  padding-right: 6px;
+}
+
+.navbar__logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar__logo:hover .navbar__logo-img {
+  transform: scale(1.06);
 }
 
 /* Links */
@@ -313,12 +319,15 @@ onUnmounted(() => {
 }
 
 .navbar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 13.5px;
   font-weight: 600;
   color: #444;
   padding: 7px 14px;
   border-radius: 100px;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   font-family: var(--font-body);
@@ -326,8 +335,20 @@ onUnmounted(() => {
 }
 
 .navbar__link:hover {
-  background: rgba(251, 188, 5, 0.2);
   color: var(--color-black);
+}
+
+/* 3D Flip trigger for navbar link and login */
+.navbar__link:hover :deep(.flip-char__front),
+.navbar__login:hover :deep(.flip-char__front) {
+  transform: translateY(-100%) rotateX(90deg);
+  opacity: 0;
+}
+
+.navbar__link:hover :deep(.flip-char__back),
+.navbar__login:hover :deep(.flip-char__back) {
+  transform: translateY(0%) rotateX(0deg);
+  opacity: 1;
 }
 
 /* Actions */
@@ -339,12 +360,15 @@ onUnmounted(() => {
 }
 
 .navbar__login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 13.5px;
   font-weight: 600;
   color: #444;
   padding: 8px 16px;
   border-radius: 100px;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
